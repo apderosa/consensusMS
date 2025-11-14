@@ -11,9 +11,7 @@ import nibabel as nib
 from scipy.ndimage import label, rotate
 import fill_voids
 from glob import glob
-from fpdf import FPDF
 import matplotlib.pyplot as plt
-from datetime import datetime
 import pandas as pd
 
 
