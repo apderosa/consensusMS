@@ -129,16 +129,23 @@ class LesionScan:
         return number_lesion, lesion_load
 
 
+def main():
+    
+    path = '/home/tesla-gpu/Documenti/MS_lesion_project_v2/LesionScan_Sim2/'
 
-path = '/home/tesla-gpu/Documenti/MS_lesion_project_v2/LesionScan_Sim2/'
+    consensus_seg = LesionScan()
 
-consensus_seg = LesionScan()
+    consensus_seg.run_samseg(path)
+    consensus_seg.run_lst(path)
+    consensus_seg.run_nicms('/home/tesla-gpu/Scaricati/nicMSlesions/', path)
+    consensus_seg.run_unet('/home/tesla-gpu/Scaricati/MS-lesion-segmentation/', path)
+    consensus_seg.run_truenet('/home/tesla-gpu/Scaricati/MWSC_FLAIR_T1/', path)
 
-consensus_seg.run_samseg(path)
-consensus_seg.run_lst(path)
-consensus_seg.run_nicms('/home/tesla-gpu/Scaricati/nicMSlesions/', path)
-consensus_seg.run_unet('/home/tesla-gpu/Scaricati/MS-lesion-segmentation/', path)
-consensus_seg.run_truenet('/home/tesla-gpu/Scaricati/MWSC_FLAIR_T1/', path)
+    consensus_seg.organize_results(path)
 
-consensus_seg.organize_results(path)
-number_lesion, lesion_load = consensus_seg.build_consensus_mask(path)
+    number_lesion, lesion_load = consensus_seg.build_consensus_mask(path)
+
+
+if __name__ == "__main__":
+
+    main()
